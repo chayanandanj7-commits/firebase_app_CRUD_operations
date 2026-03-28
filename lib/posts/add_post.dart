@@ -20,9 +20,9 @@ class _AddPostState extends State<AddPost> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("Add Post"),
+        title: Text("Add Post", style: TextStyle(color: Colors.white)),
         centerTitle: true,
-        automaticallyImplyLeading: false,
+
         backgroundColor: Colors.deepPurple,
       ),
       body: Padding(
