@@ -14,7 +14,7 @@ class _SplashScreenState extends State<SplashScreen> {
   void initState() {
     // TODO: implement initState
     super.initState();
-    splashtime.splash(context);
+    splashtime.isLogin(context);
   }
 
   @override

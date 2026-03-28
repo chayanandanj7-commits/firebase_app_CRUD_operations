@@ -1,3 +1,5 @@
+import 'package:firebase_app/posts/posts.dart';
+import 'package:firebase_app/ui/auth/login_with_phone_number.dart';
 import 'package:firebase_app/ui/auth/signUp.dart';
 import 'package:firebase_app/utils/utils.dart';
 import 'package:firebase_app/widgets/roundbutton.dart';
@@ -93,13 +95,15 @@ class _LoginScreenState extends State<LoginScreen> {
                             password: passwordcontroller.text.toString(),
                           )
                           .then((onValue) {
-                            Utils().tostmessage(
-                              "Account Login  successfully",
-                              true,
-                            );
+                            Utils().tostmessage("Account Login  success", true);
                             setState(() {
                               loading = false;
                             });
+
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(builder: (context) => Posts()),
+                            );
                           })
                           .onError((error, stackTrace) {
                             Utils().tostmessage(error.toString(), false);
@@ -127,6 +131,42 @@ class _LoginScreenState extends State<LoginScreen> {
                   child: Text("Sign up"),
                 ),
               ],
+            ),
+
+            SizedBox(height: 20),
+
+            Text("Or"),
+            SizedBox(height: 20),
+
+            Padding(
+              padding: const EdgeInsets.all(8.0),
+              child: GestureDetector(
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (context) => LoginWithPhoneNumber(),
+                    ),
+                  );
+                },
+                child: Container(
+                  width: double.infinity,
+                  height: 50,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(10),
+                    color: Colors.deepPurple,
+                  ),
+                  child: Center(
+                    child: Text(
+                      "Login with Phone number",
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
             ),
           ],
         ),
