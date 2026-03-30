@@ -13,7 +13,10 @@ class AddPost extends StatefulWidget {
 class _AddPostState extends State<AddPost> {
   get auth => null;
   final dataref = FirebaseDatabase.instance.ref('posts');
-  TextEditingController postcontrol = TextEditingController();
+  TextEditingController titlecontrol = TextEditingController();
+  TextEditingController desccontrol = TextEditingController();
+
+  final _formkey = GlobalKey<FormState>();
   bool loading = false;
 
   @override
@@ -27,48 +30,91 @@ class _AddPostState extends State<AddPost> {
       ),
       body: Padding(
         padding: const EdgeInsets.all(8.0),
-        child: Column(
-          children: [
-            SizedBox(height: 30),
-            Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: TextFormField(
-                controller: postcontrol,
-                maxLines: 4,
-                decoration: InputDecoration(
-                  hintText: 'What is in your  mind?',
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(20),
+        child: Form(
+          key: _formkey,
+          child: SingleChildScrollView(
+            child: Column(
+              children: [
+                SizedBox(height: 30),
+                Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: TextFormField(
+                    controller: titlecontrol,
+                    maxLines: 1,
+
+                    validator: (value) {
+                      if (value!.isEmpty) {
+                        return "please Enter the Title ";
+                      }
+                      return null;
+                    },
+
+                    decoration: InputDecoration(
+                      hintText: ' Enter the Title',
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                    ),
                   ),
                 ),
-              ),
-            ),
-            SizedBox(height: 20),
-            Roundbutton(
-              loading: loading,
-              title: "Add",
-              onTap: () {
-                setState(() {
-                  loading = true;
-                });
-                dataref
-                    .child(DateTime.now().millisecondsSinceEpoch.toString())
-                    .set({'title': postcontrol.text.toString()})
-                    .then((onValue) {
-                      Utils().tostmessage("Post added success", true);
+                SizedBox(height: 20),
+
+                Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: TextFormField(
+                    controller: desccontrol,
+                    maxLines: 4,
+
+                    validator: (value) {
+                      if (value!.isEmpty) {
+                        return "please Enter Description ";
+                      }
+                      return null;
+                    },
+
+                    decoration: InputDecoration(
+                      hintText: 'Enter the Description about it ',
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(20),
+                      ),
+                    ),
+                  ),
+                ),
+                SizedBox(height: 20),
+                Roundbutton(
+                  loading: loading,
+                  title: "Add",
+                  onTap: () {
+                    if (_formkey.currentState!.validate()) {
                       setState(() {
-                        loading = false;
+                        loading = true;
                       });
-                    })
-                    .onError((error, stackTrace) {
-                      Utils().tostmessage(error.toString(), false);
-                      setState(() {
-                        loading = false;
-                      });
-                    });
-              },
+                      dataref
+                          .child(titlecontrol.text.toString())
+                          .set({
+                            'title': titlecontrol.text.toString(),
+                            'Desc': desccontrol.text.toString(),
+                          })
+                          .then((onValue) {
+                            Utils().tostmessage("Post added success", true);
+                            setState(() {
+                              loading = false;
+                            });
+                          })
+                          .onError((error, stackTrace) {
+                            Utils().tostmessage(error.toString(), false);
+                            setState(() {
+                              loading = false;
+                            });
+                          });
+
+                      Navigator.pop(context);
+                    }
+                  },
+                ),
+              ],
             ),
-          ],
+          ),
         ),
       ),
     );
